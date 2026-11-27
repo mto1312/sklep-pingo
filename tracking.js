@@ -20,8 +20,14 @@
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
-      window.gtag("config", C.googleAnalyticsId);
-      addScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(C.googleAnalyticsId));
+      var gid = C.googleAnalyticsId;
+      if (/^GTM-/i.test(gid)) {
+        /* tag Google / kontener GTM — konfiguracja GA4 jest w środku kontenera */
+        addScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(gid));
+      } else {
+        window.gtag("config", gid);
+        addScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gid));
+      }
     }
     if (C.metaPixelId) {
       /* eslint-disable */
