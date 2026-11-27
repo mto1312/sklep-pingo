@@ -211,6 +211,13 @@
     });
   })();
 
+  /* ---------- wczytaj z wyprzedzeniem pierwsze zdjęcie każdego koloru (bez pustego mignięcia) ---------- */
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      KOL.forEach(function (k) { if (k.zdjecia && k.zdjecia[0]) { var im = new Image(); im.src = k.zdjecia[0]; } });
+    }, 800);
+  });
+
   /* ---------- opinie (tylko prawdziwe, z configu) ---------- */
   var op = C.opinie || [];
   if (op.length) {
