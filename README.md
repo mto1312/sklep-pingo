@@ -23,7 +23,7 @@ Czysty HTML/CSS/JS — bez serwera, bez bazy, bez abonamentu.
 
 1. Załóż konto na stripe.com i dokończ weryfikację firmy.
 2. **Ustawienia → Metody płatności**: włącz **BLIK** i **Przelewy24** (w Polsce to podstawa), Apple Pay, Google Pay.
-3. **Katalog produktów** → dodaj 3 produkty (lub 1 produkt z 3 cenami): `PINGO 1 alarm` 119 zł, `PINGO 2 alarmy` 189 zł, `PINGO 3 alarmy` 219 zł.
+3. **Katalog produktów** → dodaj 3 produkty (lub 1 produkt z 3 cenami): `PINGO 1 alarm` 89 zł, `PINGO 2 alarmy` 149 zł, `PINGO 3 alarmy` 199 zł.
 4. **Payment Links → Nowy** dla każdego zestawu. W ustawieniach linku:
    - ✅ Zbieraj adres klienta → *Adres dostawy*, kraje: Polska
    - ✅ Wymagaj numeru telefonu (kurier go potrzebuje)
@@ -60,5 +60,5 @@ Każda zmiana: `git add -A; git commit -m "zmiana"; git push` — strona aktuali
 ## Zasady, których pilnuj (UOKiK)
 
 - Opinie w `config.js` → tylko prawdziwe, od realnych klientów.
-- Przekreślona cena pokazuje sumę cen pojedynczych sztuk (np. 2 × 119 zł), a nie wymyśloną „cenę sprzed promocji”. Jeśli kiedyś zrobisz promocję z obniżką ceny, musisz pokazać najniższą cenę z 30 dni przed obniżką (dyrektywa Omnibus).
+- Przekreślona cena pokazuje sumę cen pojedynczych sztuk (np. 2 × 89 zł), a nie wymyśloną „cenę sprzed promocji”. Jeśli kiedyś zrobisz promocję z obniżką ceny, musisz pokazać najniższą cenę z 30 dni przed obniżką (dyrektywa Omnibus).
 - Nie dodawaj fałszywych liczników („zostały 3 sztuki”, odliczania do końca promocji, której nie ma).

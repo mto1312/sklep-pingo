@@ -13,14 +13,14 @@ window.PINGO = {
       id: "1",
       nazwa: "1 alarm",
       opis: "Dla jednego dziecka",
-      cena: 119,
+      cena: 89,
       stripeLink: "",
     },
     {
       id: "2",
       nazwa: "2 alarmy",
       opis: "Dla rodzeństwa lub na prezent",
-      cena: 189,
+      cena: 149,
       odznaka: "Najczęściej wybierany",
       stripeLink: "",
       domyslny: true,
@@ -29,14 +29,14 @@ window.PINGO = {
       id: "3",
       nazwa: "3 alarmy",
       opis: "Największa oszczędność dla rodziny",
-      cena: 219,
+      cena: 199,
       odznaka: "Najlepsza oferta",
       stripeLink: "",
     },
   ],
 
   /* Cena jednej sztuki — z niej liczona jest oszczędność zestawów ("oszczędzasz X zł"). */
-  cenaZaSztuke: 119,
+  cenaZaSztuke: 89,
 
   /* Teksty dostawy. Przy dropshippingu wpisz UCZCIWY czas dostawy od dostawcy. */
   dostawa: {
