@@ -193,6 +193,8 @@
     }
     dots.innerHTML = "";
     $$(".slide", sl).forEach(function () { dots.appendChild(document.createElement("i")); });
+    var jedno = dots.children.length < 2;
+    dots.hidden = jedno; if (th) th.hidden = jedno;
     sl.scrollLeft = 0;
     setActive(0);
   }

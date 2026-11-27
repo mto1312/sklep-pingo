@@ -289,3 +289,4 @@ h1{font-size:clamp(1.75rem,7vw,2.5rem);margin:14px 0 6px;letter-spacing:-.02em}
 .thumbs{flex-wrap:wrap;gap:8px}
 .thumb{width:64px;height:64px;background:#fff;border:2px solid var(--line)}
 .thumb.is-active{border-color:#14223A}
+.dots[hidden],.thumbs[hidden]{display:none!important}

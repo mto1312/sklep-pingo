@@ -40,12 +40,12 @@ window.PINGO = {
 
   // Kolory do wyboru (kolejność = kolejność na stronie). Domyślne w zestawach: po kolei z tej listy.
   kolory: [
-    { id: "niebieski", nazwa: "Niebieski", hex: "#B9D3EC", zdjecia: ["img/g-niebieski-studio.webp", "img/g-niebieski-plecak.webp", "img/g-niebieski-dlon.webp", "img/kolor-niebieski.webp"] },
-    { id: "rozowy", nazwa: "Różowy", hex: "#EFC9C0", zdjecia: ["img/g-rozowy-studio.webp", "img/g-rozowy-plecak.webp", "img/g-rozowy-dlon.webp", "img/kolor-rozowy.webp"] },
-    { id: "fioletowy", nazwa: "Fioletowy", hex: "#C6BCF0", zdjecia: ["img/g-fioletowy-studio.webp", "img/g-fioletowy-plecak.webp", "img/g-fioletowy-dlon.webp", "img/kolor-fioletowy.webp"] },
-    { id: "zielony", nazwa: "Zielony", hex: "#C8E6A6", zdjecia: ["img/g-zielony-studio.webp", "img/g-zielony-plecak.webp", "img/g-zielony-dlon.webp", "img/kolor-zielony.webp"] },
-    { id: "bialy", nazwa: "Biały", hex: "#ECEAE6", zdjecia: ["img/g-bialy-studio.webp", "img/kolor-bialy.webp"] },
-    { id: "szary", nazwa: "Szary", hex: "#6E7072", zdjecia: ["img/g-szary-studio.webp", "img/g-szary-plecak.webp", "img/g-szary-dlon.webp", "img/kolor-szary.webp"] }
+    { id: "niebieski", nazwa: "Niebieski", hex: "#B9D3EC", zdjecia: ["img/g-niebieski-studio.webp", "img/g-niebieski-plecak.webp", "img/g-niebieski-dlon.webp"] },
+    { id: "rozowy", nazwa: "Różowy", hex: "#EFC9C0", zdjecia: ["img/g-rozowy-studio.webp", "img/g-rozowy-plecak.webp", "img/g-rozowy-dlon.webp"] },
+    { id: "fioletowy", nazwa: "Fioletowy", hex: "#C6BCF0", zdjecia: ["img/g-fioletowy-studio.webp", "img/g-fioletowy-plecak.webp", "img/g-fioletowy-dlon.webp"] },
+    { id: "zielony", nazwa: "Zielony", hex: "#C8E6A6", zdjecia: ["img/g-zielony-studio.webp", "img/g-zielony-plecak.webp", "img/g-zielony-dlon.webp"] },
+    { id: "bialy", nazwa: "Biały", hex: "#ECEAE6", zdjecia: ["img/g-bialy-studio.webp"] },
+    { id: "szary", nazwa: "Szary", hex: "#6E7072", zdjecia: ["img/g-szary-studio.webp", "img/g-szary-plecak.webp", "img/g-szary-dlon.webp"] }
   ],
 
   /* Teksty dostawy. Przy dropshippingu wpisz UCZCIWY czas dostawy od dostawcy. */
