@@ -12,6 +12,8 @@
 <img src="img/apple-touch-icon.png" alt="" width="96" height="96">
 <h1>Dziękujemy za zamówienie!</h1>
 <p class="lead" style="margin:0 auto 1em">Płatność doszła. Potwierdzenie jest już w Twojej skrzynce mailowej (zajrzyj też do spamu).</p>
+<p id="kolory-info" hidden></p>
+<script>(function(){var C=window.PINGO||{},el=document.getElementById('kolory-info');try{var p=JSON.parse(sessionStorage.getItem('pingo-kolory')||'[]');var n=p.map(function(id){var k=(C.kolory||[]).filter(function(x){return x.id===id})[0];return k?k.nazwa.toLowerCase():id});if(n.length){el.textContent='Wybrane kolory: '+n.join(', ')+'.';el.hidden=false}}catch(e){}})();</script>
 <p>Paczka dotrze zwykle w ciągu <b class="js-dostawa-czas">5–9 dni roboczych</b>. Kiedy ją nadamy, napiszemy do Ciebie.</p>
 <p>Masz pytanie? Napisz: <a class="js-email" href="kontakt.html">kontakt</a></p>
 <a href="./" class="btn btn-primary" style="margin-top:12px">Wróć do sklepu</a>

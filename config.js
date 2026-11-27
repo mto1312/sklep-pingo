@@ -38,6 +38,16 @@ window.PINGO = {
   /* Cena jednej sztuki — z niej liczona jest oszczędność zestawów ("oszczędzasz X zł"). */
   cenaZaSztuke: 89,
 
+  // Kolory do wyboru (kolejność = kolejność na stronie). Domyślne w zestawach: po kolei z tej listy.
+  kolory: [
+    { id: "niebieski", nazwa: "Niebieski", hex: "#B9D3EC", zdjecie: "img/kolor-niebieski.webp" },
+    { id: "rozowy", nazwa: "Różowy", hex: "#EFC9C0", zdjecie: "img/kolor-rozowy.webp" },
+    { id: "fioletowy", nazwa: "Fioletowy", hex: "#C6BCF0", zdjecie: "img/kolor-fioletowy.webp" },
+    { id: "zielony", nazwa: "Zielony", hex: "#C8E6A6", zdjecie: "img/kolor-zielony.webp" },
+    { id: "bialy", nazwa: "Biały", hex: "#ECEAE6", zdjecie: "img/kolor-bialy.webp" },
+    { id: "szary", nazwa: "Szary", hex: "#6E7072", zdjecie: "img/kolor-szary.webp" }
+  ],
+
   /* Teksty dostawy. Przy dropshippingu wpisz UCZCIWY czas dostawy od dostawcy. */
   dostawa: {
     darmowa: true,

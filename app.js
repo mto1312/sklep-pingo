@@ -36,6 +36,55 @@
     etaEl.textContent = "między " + (a1.getMonth() === a2.getMonth() ? a1.getDate() : f.format(a1)) + " a " + f.format(a2);
   }
 
+  /* ---------- kolory: osobny wybór dla każdego alarmu w zestawie ---------- */
+  var KOL = C.kolory || [];
+  var picks = [];
+  try { picks = JSON.parse(sessionStorage.getItem("pingo-kolory") || "[]"); } catch (e) { picks = []; }
+  if (!Array.isArray(picks)) picks = [];
+  var kolor = function (id) { return KOL.filter(function (k) { return k.id === id; })[0] || KOL[0]; };
+  picks = picks.filter(function (id) { return KOL.some(function (k) { return k.id === id; }); });
+  function goToColor(id) {
+    var sl = $("#slides"); if (!sl) return;
+    $$(".slide", sl).forEach(function (f, k) { if (f.dataset.kolor === id) sl.scrollTo({ left: k * sl.clientWidth, behavior: "smooth" }); });
+  }
+  function colorSummary() { return picks.map(function (id) { return kolor(id).nazwa.toLowerCase(); }).join(", "); }
+  function renderColors(n) {
+    var box = $("#colors"); if (!box || !KOL.length) return;
+    picks = picks.slice(0, n);
+    while (picks.length < n) picks.push(KOL[picks.length % KOL.length].id);
+    try { sessionStorage.setItem("pingo-kolory", JSON.stringify(picks)); } catch (e) {}
+    box.innerHTML = "";
+    picks.forEach(function (cur, idx) {
+      var row = document.createElement("div"); row.className = "c-row";
+      var head = document.createElement("div"); head.className = "c-head";
+      head.appendChild(document.createTextNode(n > 1 ? "Alarm " + (idx + 1) + ": " : "Kolor: "));
+      var b = document.createElement("b"); b.textContent = kolor(cur).nazwa; head.appendChild(b);
+      var sw = document.createElement("div"); sw.className = "swatches"; sw.setAttribute("role", "radiogroup");
+      sw.setAttribute("aria-label", n > 1 ? "Kolor alarmu " + (idx + 1) : "Kolor");
+      KOL.forEach(function (k) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "sw"; btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", k.id === cur ? "true" : "false");
+        btn.setAttribute("aria-label", k.nazwa); btn.title = k.nazwa;
+        var i = document.createElement("i"); i.style.background = k.hex; btn.appendChild(i);
+        btn.addEventListener("click", function () {
+          picks[idx] = k.id;
+          $$(".sw", sw).forEach(function (o) { o.setAttribute("aria-checked", o === btn ? "true" : "false"); });
+          b.textContent = k.nazwa;
+          try { sessionStorage.setItem("pingo-kolory", JSON.stringify(picks)); } catch (e) {}
+          updateSticky();
+          goToColor(k.id);
+        });
+        sw.appendChild(btn);
+      });
+      row.appendChild(head); row.appendChild(sw); box.appendChild(row);
+    });
+  }
+  function updateSticky() {
+    if (!selected) return;
+    $("#sticky-name").textContent = selected.nazwa + (KOL.length ? " · " + colorSummary() : "");
+  }
+
   /* ---------- zestawy ---------- */
   var zestawy = C.zestawy || [];
   var box = $("#bundles");
@@ -83,8 +132,9 @@
     $("#price").textContent = money(z.cena);
     $("#price-old").textContent = old ? money(old) : "";
     $("#save-pill").textContent = old ? "Oszczędzasz " + money(old - z.cena) : "";
-    $("#sticky-name").textContent = z.nazwa;
     $("#sticky-price").textContent = money(z.cena);
+    renderColors(sztuk(z));
+    updateSticky();
   }
 
   /* ---------- zakup → Stripe Payment Link ---------- */
@@ -102,6 +152,8 @@
     var url = new URL(selected.stripeLink);
     var promo = params.get("promo") || params.get("kod");
     if (promo) url.searchParams.set("prefilled_promo_code", promo);
+    // kolory trafiają do Stripe jako "client_reference_id", np. PINGO-2szt-niebieski-rozowy
+    if (picks.length) url.searchParams.set("client_reference_id", ("PINGO-" + sztuk(selected) + "szt-" + picks.join("-")).slice(0, 200));
     if (window.pingoTrack) window.pingoTrack("begin_checkout", { value: selected.cena, items: sztuk(selected) });
     var btns = [$("#buy"), $("#sticky-btn")];
     btns.forEach(function (b) { if (b) { b.disabled = true; b.style.opacity = ".75"; } });
