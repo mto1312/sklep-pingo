@@ -14,7 +14,7 @@ window.PINGO = {
       nazwa: "1 alarm",
       opis: "Dla jednego dziecka",
       cena: 89,
-      stripeLink: "https://buy.stripe.com/test_8x25kCbhJc5p18j6RD57W00",
+      stripeLink: "https://buy.stripe.com/fZu3cu0CV7sI0iu0Wn4c802",
     },
     {
       id: "2",
@@ -22,7 +22,7 @@ window.PINGO = {
       opis: "Dla rodzeństwa lub na prezent",
       cena: 149,
       odznaka: "Najczęściej wybierany",
-      stripeLink: "https://buy.stripe.com/test_8x2bJ071tb1l04f8ZL57W01",
+      stripeLink: "https://buy.stripe.com/3cIbJ071j7sI0iu48z4c800",
       domyslny: true,
     },
     {
@@ -31,7 +31,7 @@ window.PINGO = {
       opis: "Największa oszczędność dla rodziny",
       cena: 199,
       odznaka: "Najlepsza oferta",
-      stripeLink: "https://buy.stripe.com/test_3cIbJ0fxZd9taIT4Jv57W02",
+      stripeLink: "https://buy.stripe.com/fZu00ifxPfZe3uG7kL4c801",
     },
   ],
 
