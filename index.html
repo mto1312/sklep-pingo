@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PINGO | Alarm osobisty dla dzieci – prosty sposób, by wezwać pomoc</title>
+  <meta name="description" content="PINGO to uroczy pingwinek-brelok z głośnym alarmem. Jedno pociągnięcie i dookoła słychać, że dziecko potrzebuje pomocy. Płatność BLIK, karta, Przelewy24.">
+  <meta name="theme-color" content="#2C74D6">
+  <link rel="icon" href="img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="PINGO | Alarm osobisty dla dzieci">
+  <meta property="og:description" content="Daj dziecku prosty sposób, by wezwać pomoc. Jedno pociągnięcie = alarm, który zwraca uwagę.">
+  <meta property="og:image" content="img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="img/pingo-produkt.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+
+<div class="topbar" role="note">
+  <span>🚚 <b id="tb-dostawa">Darmowa dostawa</b></span>
+  <span class="tb-sep">•</span>
+  <span>↩️ 14 dni na zwrot</span>
+  <span class="tb-sep tb-hide">•</span>
+  <span class="tb-hide">🔒 Bezpieczna płatność</span>
+</div>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a href="./" class="logo" aria-label="PINGO – strona główna"><img src="img/logo-napis.webp" alt="PINGO" width="120" height="32"></a>
+    <nav class="nav">
+      <a href="#jak-dziala">Jak działa</a>
+      <a href="#faq">FAQ</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+    <a href="#bundles" class="header-cta">Kup</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ PRODUKT ============ -->
+  <section class="product wrap" id="kup">
+    <div class="gallery">
+      <div class="slides" id="slides" tabindex="0" aria-label="Zdjęcia produktu">
+        <figure class="slide"><img src="img/pingo-produkt.webp" alt="Alarm osobisty PINGO – niebieski pingwinek z pomarańczową smyczką" width="480" height="480" fetchpriority="high"></figure>
+        <figure class="slide slide-photo"><img src="img/pingo-dziewczynka.webp" alt="Dziewczynka trzyma alarm PINGO przypięty do plecaka" width="572" height="1024" loading="lazy"></figure>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="thumbs" id="thumbs">
+        <button class="thumb is-active" data-i="0" aria-label="Zdjęcie 1"><img src="img/pingo-produkt.webp" alt="" width="72" height="72"></button>
+        <button class="thumb" data-i="1" aria-label="Zdjęcie 2"><img src="img/pingo-dziewczynka.webp" alt="" width="72" height="72" loading="lazy"></button>
+      </div>
+    </div>
+
+    <div class="buybox">
+      <p class="eyebrow">Daj mu prosty sposób, by wezwać pomoc 💙</p>
+      <h1>PINGO <span class="h1-sub">Alarm osobisty dla dzieci</span></h1>
+
+      <div class="price-row">
+        <span class="price" id="price">189,00 zł</span>
+        <span class="price-old" id="price-old"></span>
+        <span class="save-pill" id="save-pill"></span>
+      </div>
+
+
+      <fieldset class="bundles" id="bundles">
+        <legend>Wybierz zestaw</legend>
+        <!-- generowane z config.js -->
+      </fieldset>
+
+      <button class="btn btn-primary btn-xl" id="buy" type="button">
+        <span>Kup teraz</span>
+        <small id="buy-sub">Bezpieczna płatność przez Stripe</small>
+      </button>
+
+      <div class="pay-methods" aria-label="Metody płatności">
+        <span class="pm">BLIK</span><span class="pm">Przelewy24</span><span class="pm">Apple&nbsp;Pay</span><span class="pm">Google&nbsp;Pay</span><span class="pm">Visa</span><span class="pm">Mastercard</span>
+      </div>
+
+      <ul class="ticks">
+        <li><span>🚨</span> Jedno pociągnięcie = alarm, który zwraca uwagę</li>
+        <li><span>👧</span> Łatwy w użyciu dla małych rączek</li>
+        <li><span>🐧</span> Dzieci chcą go nosić zawsze przy sobie</li>
+        <li><span>💗</span> Więcej spokoju dla rodziców</li>
+      </ul>
+
+      <ul class="trust">
+        <li><b>🚚 <span class="js-dostawa-tytul">Darmowa dostawa</span></b><span>Wysyłka: <span class="js-dostawa-czas">3–7 dni roboczych</span></span></li>
+        <li><b>↩️ 14 dni na zwrot</b><span>Bez podawania przyczyny</span></li>
+        <li><b>🔒 Płatność Stripe</b><span>Szyfrowane połączenie</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ JAK DZIAŁA ============ -->
+  <section class="section section-tint" id="jak-dziala">
+    <div class="wrap">
+      <h2>Proste jak 1, 2, 3</h2>
+      <p class="lead">Bez aplikacji, bez telefonu, bez instrukcji na 20 stron.</p>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>Przypnij do plecaka</h3><p>Brelok z kółkiem i smyczką mocujesz w sekundę – do plecaka, piórnika albo kluczy.</p></li>
+        <li><span class="step-n">2</span><h3>Pociągnij w razie potrzeby</h3><p>Gdy dziecko się boi, zgubi albo ktoś je zaczepia – wystarczy jeden ruch.</p></li>
+        <li><span class="step-n">3</span><h3>Głośny alarm zwraca uwagę</h3><p>Przenikliwy dźwięk sprawia, że dorośli dookoła od razu się odwracają.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ LIFESTYLE ============ -->
+  <section class="section">
+    <div class="wrap split">
+      <img class="split-img" src="img/pingo-dziewczynka.webp" alt="Dziewczynka z alarmem PINGO w drodze ze szkoły" width="572" height="1024" loading="lazy">
+      <div>
+        <h2>Zawsze przy niej. W drodze do szkoły, na podwórku, w galerii.</h2>
+        <p class="lead">Dzieci nie chcą nosić „gadżetów bezpieczeństwa”. Ale pingwinka, którego można przypiąć do plecaka? Tak.</p>
+        <ul class="feat">
+          <li><b>Uroczy, nie straszny</b><span>Wygląda jak zabawka, więc dziecko chętnie ma go przy sobie.</span></li>
+          <li><b>Działa od razu</b><span>Bez telefonu, zasięgu i parowania z aplikacją.</span></li>
+          <li><b>Mały i lekki</b><span>Mieści się w dłoni, nie obciąża plecaka.</span></li>
+          <li><b>Świetny na prezent</b><span>Na komunię, urodziny, start szkoły – dla rodzeństwa w zestawie taniej.</span></li>
+        </ul>
+        <a href="#bundles" class="btn btn-primary">Wybieram PINGO</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPINIE (z config.js) ============ -->
+  <section class="section section-tint" id="opinie" hidden>
+    <div class="wrap">
+      <h2>Co mówią rodzice</h2>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <h2>Najczęstsze pytania</h2>
+      <details><summary>Ile czeka się na przesyłkę?</summary><p>Zamówienia wysyłamy, a czas dostawy wynosi zwykle <b class="js-dostawa-czas">3–7 dni roboczych</b>. Po nadaniu paczki dostaniesz e-mail.</p></details>
+      <details><summary>Jak mogę zapłacić?</summary><p>BLIK, Przelewy24 (szybki przelew), kartą, Apple Pay lub Google Pay. Płatności obsługuje Stripe – nie widzimy danych Twojej karty.</p></details>
+      <details><summary>Czy mogę zwrócić produkt?</summary><p>Tak. Masz 14 dni od otrzymania paczki na odstąpienie od umowy bez podawania przyczyny. Szczegóły na stronie <a href="zwroty.html">Zwroty</a>.</p></details>
+      <details><summary>Od jakiego wieku jest PINGO?</summary><p>PINGO sprawdzi się u dzieci, które chodzą już same do szkoły lub na podwórko. Warto razem z dzieckiem przećwiczyć, kiedy i jak użyć alarmu.</p></details>
+      <details><summary>Czy PINGO zastępuje opiekę dorosłego?</summary><p>Nie. PINGO to dodatkowe wsparcie – daje dziecku prosty sposób, by zwrócić na siebie uwagę, gdy potrzebuje pomocy.</p></details>
+      <details><summary>Mam inne pytanie</summary><p>Napisz do nas: <a class="js-email" href="kontakt.html">kontakt</a>. Odpowiadamy zwykle w ciągu 24 h w dni robocze.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final">
+    <div class="wrap final-in">
+      <img src="img/apple-touch-icon.png" alt="" width="72" height="72">
+      <h2>Więcej spokoju dla Ciebie.<br>Prosty sposób na pomoc dla dziecka.</h2>
+      <a href="#bundles" class="btn btn-light btn-xl">Zamawiam PINGO</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <img src="img/logo-napis.webp" alt="PINGO" width="96" height="26" loading="lazy">
+    <nav class="footer-nav">
+      <a href="kontakt.html">Kontakt</a>
+      <a href="zwroty.html">Zwroty i reklamacje</a>
+      <a href="regulamin.html">Regulamin</a>
+      <a href="prywatnosc.html">Polityka prywatności</a>
+    </nav>
+    <p class="copy">© <span id="year"></span> PINGO. Wszystkie ceny zawierają VAT.</p>
+  </div>
+</footer>
+
+<!-- Pasek zakupu przyklejony na dole (mobile) -->
+<div class="sticky-buy" id="sticky" aria-hidden="true">
+  <div class="sticky-info">
+    <b id="sticky-name">2 alarmy</b>
+    <span id="sticky-price">189,00 zł</span>
+  </div>
+  <button class="btn btn-primary" id="sticky-btn" type="button" tabindex="-1">Kup teraz</button>
+</div>
+
+<div class="cookie" id="cookie" hidden>
+  <p>Używamy cookies do statystyk i reklam. <a href="prywatnosc.html">Więcej</a></p>
+  <div><button class="btn btn-ghost" id="ck-no" type="button">Tylko niezbędne</button><button class="btn btn-primary" id="ck-yes" type="button">Akceptuję</button></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
