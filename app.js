@@ -88,7 +88,7 @@
     var url = new URL(selected.stripeLink);
     var promo = params.get("promo") || params.get("kod");
     if (promo) url.searchParams.set("prefilled_promo_code", promo);
-    if (window.fbq) window.fbq("track", "InitiateCheckout", { value: selected.cena, currency: C.waluta || "PLN", num_items: sztuk(selected) });
+    if (window.pingoTrack) window.pingoTrack("begin_checkout", { value: selected.cena, items: sztuk(selected) });
     var btns = [$("#buy"), $("#sticky-btn")];
     btns.forEach(function (b) { if (b) { b.disabled = true; b.style.opacity = ".75"; } });
     setTimeout(function () { btns.forEach(function (b) { if (b) { b.disabled = false; b.style.opacity = ""; } }); }, 4000);
@@ -146,22 +146,6 @@
     $("#opinie").hidden = false;
   }
 
-  /* ---------- cookies + Meta Pixel (tylko po zgodzie) ---------- */
-  var ck = $("#cookie");
-  function loadPixel() {
-    if (!C.metaPixelId || window.fbq) return;
-    /* eslint-disable */
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq("init", C.metaPixelId); window.fbq("track", "PageView"); window.fbq("track", "ViewContent", { content_name: "PINGO", currency: C.waluta || "PLN", value: selected ? selected.cena : 0 });
-  }
-  var consent = null;
-  try { consent = localStorage.getItem("pingo-cookies"); } catch (e) {}
-  if (C.metaPixelId) {
-    if (consent === "yes") loadPixel();
-    else if (!consent && ck) {
-      setTimeout(function () { ck.hidden = false; }, 1500);
-      $("#ck-yes").onclick = function () { try { localStorage.setItem("pingo-cookies", "yes"); } catch (e) {} ck.hidden = true; loadPixel(); };
-      $("#ck-no").onclick = function () { try { localStorage.setItem("pingo-cookies", "no"); } catch (e) {} ck.hidden = true; };
-    }
-  }
+  /* ---------- statystyki (GA4 / Meta) — ładowane w tracking.js po zgodzie ---------- */
+  if (window.pingoTrack && selected) window.pingoTrack("view_item", { value: selected.cena, items: sztuk(selected) });
 })();

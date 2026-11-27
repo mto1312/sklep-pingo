@@ -57,6 +57,10 @@ window.PINGO = {
      Przykład: { autor: "Anna, mama Zosi", tekst: "...", gwiazdki: 5 } */
   opinie: [],
 
+  /* Google Analytics 4 — identyfikator strumienia danych (wygląda jak "G-XXXXXXXXXX").
+     Ładuje się dopiero po zgodzie na cookies. */
+  googleAnalyticsId: "",
+
   /* Opcjonalnie: ID Meta Pixel (Facebook/Instagram Ads). Ładuje się dopiero po zgodzie na cookies. */
   metaPixelId: "",
 };

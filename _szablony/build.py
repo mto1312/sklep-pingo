@@ -14,6 +14,11 @@ HEAD = '''<!doctype html>
 <main class="wrap wrap-narrow {cls}">
 '''
 FOOT = '''</main>
+<div class="cookie" id="cookie" hidden>
+  <p>Używamy cookies do statystyk i reklam. <a href="prywatnosc.html">Więcej</a></p>
+  <div><button class="btn btn-ghost" id="ck-no" type="button">Tylko niezbędne</button><button class="btn btn-primary" id="ck-yes" type="button">Akceptuję</button></div>
+</div>
+<script src="tracking.js"></script>
 <footer class="footer"><div class="wrap"><nav class="footer-nav">
 <a href="./">Sklep</a><a href="kontakt.html">Kontakt</a><a href="zwroty.html">Zwroty i reklamacje</a><a href="regulamin.html">Regulamin</a><a href="prywatnosc.html">Polityka prywatności</a>
 </nav><p class="copy">© PINGO</p></div></footer>
