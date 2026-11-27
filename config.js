@@ -19,7 +19,7 @@ window.PINGO = {
     {
       id: "2",
       nazwa: "2 alarmy",
-      opis: "Dla rodzeństwa lub na prezent",
+      opis: "Dla rodzeństwa albo jeden na prezent",
       cena: 149,
       odznaka: "Najczęściej wybierany",
       stripeLink: "https://buy.stripe.com/3cIbJ071j7sI0iu48z4c800",
@@ -28,7 +28,7 @@ window.PINGO = {
     {
       id: "3",
       nazwa: "3 alarmy",
-      opis: "Największa oszczędność dla rodziny",
+      opis: "Najtaniej za sztukę, dla całej rodziny",
       cena: 199,
       odznaka: "Najlepsza oferta",
       stripeLink: "https://buy.stripe.com/fZu00ifxPfZe3uG7kL4c801",

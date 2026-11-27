@@ -22,6 +22,20 @@
   }
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 
+  /* ---------- przewidywana data dostawy (dni robocze z configu, np. "5–9") ---------- */
+  var etaEl = $("#eta-range");
+  var m = (d.czas || "").match(/(\d+)\D+(\d+)/);
+  if (etaEl && m) {
+    var addWork = function (n) {
+      var t = new Date(); t.setHours(12);
+      while (n > 0) { t.setDate(t.getDate() + 1); var w = t.getDay(); if (w !== 0 && w !== 6) n--; }
+      return t;
+    };
+    var f = new Intl.DateTimeFormat("pl-PL", { day: "numeric", month: "long" });
+    var a1 = addWork(+m[1]), a2 = addWork(+m[2]);
+    etaEl.textContent = "między " + (a1.getMonth() === a2.getMonth() ? a1.getDate() : f.format(a1)) + " a " + f.format(a2);
+  }
+
   /* ---------- zestawy ---------- */
   var zestawy = C.zestawy || [];
   var box = $("#bundles");
@@ -82,7 +96,7 @@
   function buy() {
     if (!selected) return;
     if (!selected.stripeLink) {
-      toast("Płatności są w trakcie konfiguracji – wpisz link Stripe w config.js");
+      toast("Płatność jest chwilowo niedostępna. Napisz do nas, przyjmiemy zamówienie mailowo.");
       return;
     }
     var url = new URL(selected.stripeLink);
