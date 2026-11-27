@@ -14,6 +14,9 @@
     $$(".js-dostawa-tytul").forEach(function (el) { el.textContent = "Szybka wysyłka"; });
     var tb = $("#tb-dostawa"); if (tb) tb.textContent = "Szybka wysyłka";
   }
+  if (C.kontakt && C.kontakt.adres) {
+    $$(".js-adres").forEach(function (el) { el.textContent = C.kontakt.adres; });
+  }
   if (C.kontakt && C.kontakt.email) {
     $$(".js-email").forEach(function (a) { a.href = "mailto:" + C.kontakt.email; a.textContent = C.kontakt.email; });
   }
@@ -108,23 +111,25 @@
 
   /* ---------- galeria: swipe + kropki + miniatury ---------- */
   var slides = $("#slides"), dots = $("#dots"), thumbs = $$(".thumb");
-  var n = $$(".slide", slides).length;
-  for (var i = 0; i < n; i++) dots.appendChild(document.createElement("i"));
-  function setActive(idx) {
-    $$("i", dots).forEach(function (el, k) { el.classList.toggle("on", k === idx); });
-    thumbs.forEach(function (el, k) { el.classList.toggle("is-active", k === idx); });
-  }
-  setActive(0);
-  var raf;
-  slides.addEventListener("scroll", function () {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function () { setActive(Math.round(slides.scrollLeft / slides.clientWidth)); });
-  }, { passive: true });
-  thumbs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      var k = +t.dataset.i; slides.scrollTo({ left: k * slides.clientWidth, behavior: "smooth" }); setActive(k);
+  if (slides && dots) {
+    var n = $$(".slide", slides).length;
+    for (var i = 0; i < n; i++) dots.appendChild(document.createElement("i"));
+    var setActive = function (idx) {
+      $$("i", dots).forEach(function (el, k) { el.classList.toggle("on", k === idx); });
+      thumbs.forEach(function (el, k) { el.classList.toggle("is-active", k === idx); });
+    };
+    setActive(0);
+    var raf;
+    slides.addEventListener("scroll", function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { setActive(Math.round(slides.scrollLeft / slides.clientWidth)); });
+    }, { passive: true });
+    thumbs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var k = +t.dataset.i; slides.scrollTo({ left: k * slides.clientWidth, behavior: "smooth" }); setActive(k);
+      });
     });
-  });
+  }
 
   /* ---------- opinie (tylko prawdziwe, z configu) ---------- */
   var op = C.opinie || [];

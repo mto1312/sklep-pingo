@@ -10,15 +10,17 @@
 <a href="./#kup" class="header-cta" style="display:inline-block">Sklep</a></div></header>
 <main class="wrap wrap-narrow legal">
 <h1>Kontakt</h1>
-<p>Masz pytanie o PINGO, zamówienie albo zwrot? Napisz – odpowiadamy zwykle w ciągu 24 h w dni robocze.</p>
+<p>Masz pytanie o PINGO, zamówienie albo zwrot? Napisz. Odpowiadamy zwykle w ciągu 24 h w dni robocze.</p>
 <div class="box">
-<p><b>E-mail:</b> <a class="js-email" href="#">kontakt</a></p>
-<p style="margin:0"><b>Sprzedawca:</b> <span class="todo">[UZUPEŁNIJ]</span> nazwa firmy / imię i nazwisko, adres, NIP</p>
+<p><b>E-mail:</b> <a class="js-email" href="mailto:pingokontakt@outlook.com">pingokontakt@outlook.com</a></p>
+<p><b>Sprzedawca:</b> Michał Tchórzewski, działalność nierejestrowana</p>
+<p style="margin:0"><b>Adres do korespondencji i zwrotów:</b> <span class="js-adres todo">[adres do uzupełnienia]</span></p>
 </div>
-<p>Przy pytaniu o zamówienie podaj adres e-mail użyty przy zakupie – szybciej je znajdziemy.</p>
+<p>Pytasz o zamówienie? Podaj e-mail użyty przy zakupie, wtedy szybciej je znajdziemy.</p>
+<p>Wysyłka trwa <b class="js-dostawa-czas">5–9 dni roboczych</b>. Produkt wysyła bezpośrednio nasz dostawca.</p>
 </main>
 <footer class="footer"><div class="wrap"><nav class="footer-nav">
 <a href="./">Sklep</a><a href="kontakt.html">Kontakt</a><a href="zwroty.html">Zwroty i reklamacje</a><a href="regulamin.html">Regulamin</a><a href="prywatnosc.html">Polityka prywatności</a>
 </nav><p class="copy">© PINGO</p></div></footer>
-<script>(function(){var C=window.PINGO||{};document.querySelectorAll('.js-email').forEach(function(a){if(C.kontakt&&C.kontakt.email){a.href='mailto:'+C.kontakt.email;a.textContent=C.kontakt.email;}});document.querySelectorAll('.js-dostawa-czas').forEach(function(e){if(C.dostawa&&C.dostawa.czas)e.textContent=C.dostawa.czas;});})();</script>
+<script>(function(){var C=window.PINGO||{};document.querySelectorAll('.js-email').forEach(function(a){if(C.kontakt&&C.kontakt.email){a.href='mailto:'+C.kontakt.email;a.textContent=C.kontakt.email;}});document.querySelectorAll('.js-adres').forEach(function(e){if(C.kontakt&&C.kontakt.adres){e.textContent=C.kontakt.adres;e.classList.remove('todo');}});document.querySelectorAll('.js-dostawa-czas').forEach(function(e){if(C.dostawa&&C.dostawa.czas)e.textContent=C.dostawa.czas;});})();</script>
 </body></html>

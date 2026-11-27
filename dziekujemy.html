@@ -12,7 +12,7 @@
 <img src="img/apple-touch-icon.png" alt="" width="96" height="96">
 <h1>Dziękujemy! 💙</h1>
 <p class="lead" style="margin:0 auto 1em">Płatność przyjęta. Potwierdzenie zamówienia wysłaliśmy na Twój e-mail.</p>
-<p>Paczka dotrze zwykle w <b class="js-dostawa-czas">3–7 dni roboczych</b>. Gdy ją nadamy, dostaniesz informację mailem.</p>
+<p>Paczka dotrze zwykle w <b class="js-dostawa-czas">5–9 dni roboczych</b>. Gdy ją nadamy, dostaniesz informację mailem.</p>
 <p>Pytania? Napisz: <a class="js-email" href="kontakt.html">kontakt</a></p>
 <a href="./" class="btn btn-primary" style="margin-top:12px">Wróć do sklepu</a>
 <script>(function(){var C=window.PINGO||{};var ok=false;try{ok=localStorage.getItem('pingo-cookies')==='yes'}catch(e){}if(!C.metaPixelId||!ok)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',C.metaPixelId);fbq('track','PageView');var once='pingo-px-'+location.search;try{if(sessionStorage.getItem(once))return;sessionStorage.setItem(once,1)}catch(e){}var v=0;try{var id=sessionStorage.getItem('pingo-zestaw');(C.zestawy||[]).forEach(function(z){if(z.id===id)v=z.cena})}catch(e){}fbq('track','Purchase',{currency:C.waluta||'PLN',value:v});})();</script>
@@ -20,5 +20,5 @@
 <footer class="footer"><div class="wrap"><nav class="footer-nav">
 <a href="./">Sklep</a><a href="kontakt.html">Kontakt</a><a href="zwroty.html">Zwroty i reklamacje</a><a href="regulamin.html">Regulamin</a><a href="prywatnosc.html">Polityka prywatności</a>
 </nav><p class="copy">© PINGO</p></div></footer>
-<script>(function(){var C=window.PINGO||{};document.querySelectorAll('.js-email').forEach(function(a){if(C.kontakt&&C.kontakt.email){a.href='mailto:'+C.kontakt.email;a.textContent=C.kontakt.email;}});document.querySelectorAll('.js-dostawa-czas').forEach(function(e){if(C.dostawa&&C.dostawa.czas)e.textContent=C.dostawa.czas;});})();</script>
+<script>(function(){var C=window.PINGO||{};document.querySelectorAll('.js-email').forEach(function(a){if(C.kontakt&&C.kontakt.email){a.href='mailto:'+C.kontakt.email;a.textContent=C.kontakt.email;}});document.querySelectorAll('.js-adres').forEach(function(e){if(C.kontakt&&C.kontakt.adres){e.textContent=C.kontakt.adres;e.classList.remove('todo');}});document.querySelectorAll('.js-dostawa-czas').forEach(function(e){if(C.dostawa&&C.dostawa.czas)e.textContent=C.dostawa.czas;});})();</script>
 </body></html>

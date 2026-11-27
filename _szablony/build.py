@@ -17,7 +17,7 @@ FOOT = '''</main>
 <footer class="footer"><div class="wrap"><nav class="footer-nav">
 <a href="./">Sklep</a><a href="kontakt.html">Kontakt</a><a href="zwroty.html">Zwroty i reklamacje</a><a href="regulamin.html">Regulamin</a><a href="prywatnosc.html">Polityka prywatności</a>
 </nav><p class="copy">© PINGO</p></div></footer>
-<script>(function(){var C=window.PINGO||{};document.querySelectorAll('.js-email').forEach(function(a){if(C.kontakt&&C.kontakt.email){a.href='mailto:'+C.kontakt.email;a.textContent=C.kontakt.email;}});document.querySelectorAll('.js-dostawa-czas').forEach(function(e){if(C.dostawa&&C.dostawa.czas)e.textContent=C.dostawa.czas;});})();</script>
+<script>(function(){var C=window.PINGO||{};document.querySelectorAll('.js-email').forEach(function(a){if(C.kontakt&&C.kontakt.email){a.href='mailto:'+C.kontakt.email;a.textContent=C.kontakt.email;}});document.querySelectorAll('.js-adres').forEach(function(e){if(C.kontakt&&C.kontakt.adres){e.textContent=C.kontakt.adres;e.classList.remove('todo');}});document.querySelectorAll('.js-dostawa-czas').forEach(function(e){if(C.dostawa&&C.dostawa.czas)e.textContent=C.dostawa.czas;});})();</script>
 </body></html>
 '''
 for src in sorted((root / '_szablony').glob('*.part.html')):

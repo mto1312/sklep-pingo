@@ -14,7 +14,7 @@ window.PINGO = {
       nazwa: "1 alarm",
       opis: "Dla jednego dziecka",
       cena: 89,
-      stripeLink: "",
+      stripeLink: "https://buy.stripe.com/test_8x25kCbhJc5p18j6RD57W00",
     },
     {
       id: "2",
@@ -22,7 +22,7 @@ window.PINGO = {
       opis: "Dla rodzeństwa lub na prezent",
       cena: 149,
       odznaka: "Najczęściej wybierany",
-      stripeLink: "",
+      stripeLink: "https://buy.stripe.com/test_8x2bJ071tb1l04f8ZL57W01",
       domyslny: true,
     },
     {
@@ -31,7 +31,7 @@ window.PINGO = {
       opis: "Największa oszczędność dla rodziny",
       cena: 199,
       odznaka: "Najlepsza oferta",
-      stripeLink: "",
+      stripeLink: "https://buy.stripe.com/test_3cIbJ0fxZd9taIT4Jv57W02",
     },
   ],
 
@@ -41,11 +41,15 @@ window.PINGO = {
   /* Teksty dostawy. Przy dropshippingu wpisz UCZCIWY czas dostawy od dostawcy. */
   dostawa: {
     darmowa: true,
-    czas: "3–7 dni roboczych",
+    czas: "5–9 dni roboczych",
   },
 
   kontakt: {
-    email: "kontakt@twojadomena.pl",
+    sprzedawca: "Michał Tchórzewski",
+    email: "pingokontakt@outlook.com",
+    /* Adres do korespondencji i zwrotów — wymagany przez prawo konsumenckie.
+       Wpisz np. "ul. Przykładowa 1, 00-000 Miasto". */
+    adres: "",
   },
 
   /* Prawdziwe opinie klientów (np. z maila / Instagrama, za ich zgodą).
