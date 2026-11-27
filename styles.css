@@ -247,3 +247,4 @@ details p{color:var(--muted);padding-bottom:16px;margin:0}
 .cmp tbody th{width:36%;padding-left:12px}
 @media (min-width:600px){.cmp th,.cmp td{padding:13px 12px;font-size:.92rem}}
 .cmp thead th:first-child{width:38%}
+@media (min-width:900px){.split-img{max-width:400px;justify-self:center}}
