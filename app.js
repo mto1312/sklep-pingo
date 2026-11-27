@@ -114,7 +114,15 @@
   if (slides && dots) {
     var n = $$(".slide", slides).length;
     for (var i = 0; i < n; i++) dots.appendChild(document.createElement("i"));
+    var cur = function () { return Math.round(slides.scrollLeft / slides.clientWidth); };
+    var fit = function (idx) {
+      var sl = slides.children[idx]; if (sl && sl.offsetHeight) slides.style.height = sl.offsetHeight + "px";
+    };
+    window.addEventListener("load", function () { fit(cur()); });
+    window.addEventListener("resize", function () { fit(cur()); });
+    $$(".slide img", slides).forEach(function (im, k) { im.addEventListener("load", function () { if (k === cur()) fit(k); }); });
     var setActive = function (idx) {
+      fit(idx);
       $$("i", dots).forEach(function (el, k) { el.classList.toggle("on", k === idx); });
       thumbs.forEach(function (el, k) { el.classList.toggle("is-active", k === idx); });
     };
