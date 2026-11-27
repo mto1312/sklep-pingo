@@ -116,40 +116,31 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
       var e = es[0];
-      var show = !e.isIntersecting;
+      var show = !e.isIntersecting && e.boundingClientRect.top < 0;
       sticky.classList.toggle("show", show);
       sticky.setAttribute("aria-hidden", show ? "false" : "true");
       stBtn.tabIndex = show ? 0 : -1;
     }, { threshold: 0 }).observe(mainBtn);
   }
 
-  /* ---------- galeria: swipe + kropki + miniatury ---------- */
+  /* ---------- galeria: swipe + kropki + miniatury (bez zmiany wysokości) ---------- */
   var slides = $("#slides"), dots = $("#dots"), thumbs = $$(".thumb");
   if (slides && dots) {
-    var n = $$(".slide", slides).length;
+    var n = $$(".slide", slides).length, last = -1;
     for (var i = 0; i < n; i++) dots.appendChild(document.createElement("i"));
-    var cur = function () { return Math.round(slides.scrollLeft / slides.clientWidth); };
-    var fit = function (idx) {
-      var sl = slides.children[idx]; if (sl && sl.offsetHeight) slides.style.height = sl.offsetHeight + "px";
-    };
-    window.addEventListener("load", function () { fit(cur()); });
-    window.addEventListener("resize", function () { fit(cur()); });
-    $$(".slide img", slides).forEach(function (im, k) { im.addEventListener("load", function () { if (k === cur()) fit(k); }); });
     var setActive = function (idx) {
-      fit(idx);
+      if (idx === last) return; last = idx;
       $$("i", dots).forEach(function (el, k) { el.classList.toggle("on", k === idx); });
       thumbs.forEach(function (el, k) { el.classList.toggle("is-active", k === idx); });
     };
     setActive(0);
-    var raf;
+    var ticking = false;
     slides.addEventListener("scroll", function () {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () { setActive(Math.round(slides.scrollLeft / slides.clientWidth)); });
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; setActive(Math.round(slides.scrollLeft / slides.clientWidth)); });
     }, { passive: true });
     thumbs.forEach(function (t) {
-      t.addEventListener("click", function () {
-        var k = +t.dataset.i; slides.scrollTo({ left: k * slides.clientWidth, behavior: "smooth" }); setActive(k);
-      });
+      t.addEventListener("click", function () { var k = +t.dataset.i; slides.scrollTo({ left: k * slides.clientWidth, behavior: "smooth" }); });
     });
   }
 
