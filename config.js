@@ -49,7 +49,7 @@ window.PINGO = {
     email: "pingokontakt@outlook.com",
     /* Adres do korespondencji i zwrotów — wymagany przez prawo konsumenckie.
        Wpisz np. "ul. Przykładowa 1, 00-000 Miasto". */
-    adres: "",
+    adres: "Paczkomat InPost LUK04M, ul. Stodolna 26, 21-400 Łuków (odbiorca: Michał Tchórzewski)",
   },
 
   /* Prawdziwe opinie klientów (np. z maila / Instagrama, za ich zgodą).
