@@ -146,7 +146,11 @@
       toast("Płatność jest chwilowo niedostępna. Napisz do nas, przyjmiemy zamówienie mailowo.");
       return;
     }
-    var url = new URL(selected.stripeLink);
+    // link z kolorami w nazwie produktu (kolory posortowane wg kolejności z config.kolory)
+    var order = KOL.map(function (k) { return k.id; });
+    var klucz = sztuk(selected) + ":" + picks.slice().sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); }).join("-");
+    var link = (picks.length === sztuk(selected) && C.kolorLinki && C.kolorLinki[klucz]) || selected.stripeLink;
+    var url = new URL(link);
     var promo = params.get("promo") || params.get("kod");
     if (promo) url.searchParams.set("prefilled_promo_code", promo);
     // kolory trafiają do Stripe jako "client_reference_id", np. PINGO-2szt-niebieski-rozowy
