@@ -40,12 +40,12 @@ window.PINGO = {
 
   // Kolory do wyboru (kolejność = kolejność na stronie). Domyślne w zestawach: po kolei z tej listy.
   kolory: [
-    { id: "niebieski", nazwa: "Niebieski", hex: "#B9D3EC", zdjecie: "img/kolor-niebieski.webp" },
-    { id: "rozowy", nazwa: "Różowy", hex: "#EFC9C0", zdjecie: "img/kolor-rozowy.webp" },
-    { id: "fioletowy", nazwa: "Fioletowy", hex: "#C6BCF0", zdjecie: "img/kolor-fioletowy.webp" },
-    { id: "zielony", nazwa: "Zielony", hex: "#C8E6A6", zdjecie: "img/kolor-zielony.webp" },
-    { id: "bialy", nazwa: "Biały", hex: "#ECEAE6", zdjecie: "img/kolor-bialy.webp" },
-    { id: "szary", nazwa: "Szary", hex: "#6E7072", zdjecie: "img/kolor-szary.webp" }
+    { id: "niebieski", nazwa: "Niebieski", hex: "#B9D3EC", zdjecia: ["img/studio-niebieski.webp", "img/kolor-niebieski.webp", "img/sq-dlon.webp", "img/sq-dziewczynka.webp"] },
+    { id: "rozowy", nazwa: "Różowy", hex: "#EFC9C0", zdjecia: ["img/studio-rozowy.webp", "img/kolor-rozowy.webp"] },
+    { id: "fioletowy", nazwa: "Fioletowy", hex: "#C6BCF0", zdjecia: ["img/studio-fioletowy.webp", "img/kolor-fioletowy.webp"] },
+    { id: "zielony", nazwa: "Zielony", hex: "#C8E6A6", zdjecia: ["img/studio-zielony.webp", "img/kolor-zielony.webp"] },
+    { id: "bialy", nazwa: "Biały", hex: "#ECEAE6", zdjecia: ["img/studio-bialy.webp", "img/kolor-bialy.webp"] },
+    { id: "szary", nazwa: "Szary", hex: "#6E7072", zdjecia: ["img/studio-szary.webp", "img/kolor-szary.webp"] }
   ],
 
   /* Teksty dostawy. Przy dropshippingu wpisz UCZCIWY czas dostawy od dostawcy. */

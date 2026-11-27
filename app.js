@@ -43,10 +43,7 @@
   if (!Array.isArray(picks)) picks = [];
   var kolor = function (id) { return KOL.filter(function (k) { return k.id === id; })[0] || KOL[0]; };
   picks = picks.filter(function (id) { return KOL.some(function (k) { return k.id === id; }); });
-  function goToColor(id) {
-    var sl = $("#slides"); if (!sl) return;
-    $$(".slide", sl).forEach(function (f, k) { if (f.dataset.kolor === id) sl.scrollTo({ left: k * sl.clientWidth, behavior: "smooth" }); });
-  }
+  function goToColor(id) { setGallery(id); }
   function colorSummary() { return picks.map(function (id) { return kolor(id).nazwa.toLowerCase(); }).join(", "); }
   function renderColors(n) {
     var box = $("#colors"); if (!box || !KOL.length) return;
@@ -175,26 +172,44 @@
     }, { threshold: 0 }).observe(mainBtn);
   }
 
-  /* ---------- galeria: swipe + kropki + miniatury (bez zmiany wysokości) ---------- */
-  var slides = $("#slides"), dots = $("#dots"), thumbs = $$(".thumb");
-  if (slides && dots) {
-    var n = $$(".slide", slides).length, last = -1;
-    for (var i = 0; i < n; i++) dots.appendChild(document.createElement("i"));
-    var setActive = function (idx) {
-      if (idx === last) return; last = idx;
-      $$("i", dots).forEach(function (el, k) { el.classList.toggle("on", k === idx); });
-      thumbs.forEach(function (el, k) { el.classList.toggle("is-active", k === idx); });
-    };
-    setActive(0);
-    var ticking = false;
-    slides.addEventListener("scroll", function () {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () { ticking = false; setActive(Math.round(slides.scrollLeft / slides.clientWidth)); });
-    }, { passive: true });
-    thumbs.forEach(function (t) {
-      t.addEventListener("click", function () { var k = +t.dataset.i; slides.scrollTo({ left: k * slides.clientWidth, behavior: "smooth" }); });
-    });
+  /* ---------- galeria: tylko zdjęcia wybranego koloru ---------- */
+  function setActive(idx) {
+    $$("#dots i").forEach(function (el, k) { el.classList.toggle("on", k === idx); });
+    $$("#thumbs .thumb").forEach(function (el, k) { el.classList.toggle("is-active", k === idx); });
   }
+  function setGallery(id, force) {
+    var sl = $("#slides"), dots = $("#dots"), th = $("#thumbs");
+    if (!sl || !dots) return;
+    var k = kolor(id);
+    if (k && (force || sl.dataset.kolor !== k.id)) {
+      sl.dataset.kolor = k.id;
+      var alt = "Alarm PINGO, kolor " + k.nazwa.toLowerCase();
+      sl.innerHTML = (k.zdjecia || []).map(function (src, n) {
+        return '<figure class="slide"><img src="' + src + '" alt="' + alt + '" width="900" height="900" decoding="async"' + (n ? ' loading="lazy"' : "") + "></figure>";
+      }).join("");
+      if (th) th.innerHTML = (k.zdjecia || []).map(function (src, n) {
+        return '<button class="thumb" data-i="' + n + '" aria-label="Zdjęcie ' + (n + 1) + '"><img src="' + src + '" alt="" width="64" height="64"></button>';
+      }).join("");
+    }
+    dots.innerHTML = "";
+    $$(".slide", sl).forEach(function () { dots.appendChild(document.createElement("i")); });
+    sl.scrollLeft = 0;
+    setActive(0);
+  }
+  (function () {
+    var sl = $("#slides"), th = $("#thumbs");
+    if (!sl) return;
+    setGallery(picks[0] || "niebieski", false);
+    var ticking = false;
+    sl.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; setActive(Math.round(sl.scrollLeft / sl.clientWidth)); });
+    }, { passive: true });
+    if (th) th.addEventListener("click", function (e) {
+      var t = e.target.closest(".thumb"); if (!t) return;
+      sl.scrollTo({ left: +t.dataset.i * sl.clientWidth, behavior: "smooth" });
+    });
+  })();
 
   /* ---------- opinie (tylko prawdziwe, z configu) ---------- */
   var op = C.opinie || [];
