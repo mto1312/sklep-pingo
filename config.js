@@ -45,7 +45,7 @@ window.PINGO = {
     { id: "fioletowy", nazwa: "Fioletowy", hex: "#C6BCF0", zdjecia: ["img/g-fioletowy-studio.webp", "img/g-fioletowy-plecak.webp", "img/g-fioletowy-dlon.webp", "img/kolor-fioletowy.webp"] },
     { id: "zielony", nazwa: "Zielony", hex: "#C8E6A6", zdjecia: ["img/g-zielony-studio.webp", "img/g-zielony-plecak.webp", "img/g-zielony-dlon.webp", "img/kolor-zielony.webp"] },
     { id: "bialy", nazwa: "Biały", hex: "#ECEAE6", zdjecia: ["img/g-bialy-studio.webp", "img/kolor-bialy.webp"] },
-    { id: "szary", nazwa: "Szary", hex: "#6E7072", zdjecia: ["img/studio-szary.webp", "img/kolor-szary.webp"] }
+    { id: "szary", nazwa: "Szary", hex: "#6E7072", zdjecia: ["img/g-szary-studio.webp", "img/g-szary-plecak.webp", "img/g-szary-dlon.webp", "img/kolor-szary.webp"] }
   ],
 
   /* Teksty dostawy. Przy dropshippingu wpisz UCZCIWY czas dostawy od dostawcy. */
