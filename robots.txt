@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /dziekujemy.html
+
+Sitemap: https://mojpingo.pl/sitemap.xml
